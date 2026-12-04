@@ -1,0 +1,18 @@
+# Experiment configuration for comparing YOLO11n, YOLO11s, and YOLO11m
+# under identical evaluation frames, resolution, thresholds, and hardware.
+experiment_name: yolo11_baseline_comparison
+device: cpu
+imgsz: 640
+conf_threshold: 0.25
+iou_threshold: 0.45
+max_detections: 100
+target_classes:
+  - 0
+evaluation_dataset: null  # Set to labelled evaluation dataset path before running accuracy eval
+candidates:
+  - model_name: yolo11n
+    weights_path: models/pretrained/yolo11n.pt
+  - model_name: yolo11s
+    weights_path: models/pretrained/yolo11s.pt
+  - model_name: yolo11m
+    weights_path: models/pretrained/yolo11m.pt

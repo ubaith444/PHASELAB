@@ -1,0 +1,77 @@
+{
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD",
+    "cpu_count_logical": 8,
+    "ram_total_gb": 7.24
+  },
+  "software_versions": {
+    "phaselab": "0.1.0",
+    "ultralytics": "8.4.226",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.4.6",
+    "opencv-python-headless": "5.1.0.95",
+    "pydantic": "2.14.4"
+  },
+  "model": {
+    "model_name": "yolo11n",
+    "weights_path": "models\\pretrained\\yolo11n.pt",
+    "weight_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "config": {
+      "model_name": "yolo11n",
+      "weights_path": "models\\pretrained\\yolo11n.pt",
+      "expected_weight_sha256": null,
+      "device": "cpu",
+      "imgsz": 640,
+      "conf_threshold": 0.25,
+      "iou_threshold": 0.45,
+      "batch_size": 1,
+      "max_detections": 100,
+      "target_classes": [
+        0
+      ]
+    }
+  },
+  "input": {
+    "width": 1280,
+    "height": 720,
+    "num_warm_frames": 20
+  },
+  "cold_start": {
+    "model_load_ms": 2942.21,
+    "first_frame_total_ms": 3379.05,
+    "detections": 0
+  },
+  "warm_inference": {
+    "preprocess_ms": {
+      "mean": 3.7,
+      "median": 3.595,
+      "p95": 4.815,
+      "std": 0.456
+    },
+    "inference_ms": {
+      "mean": 228.277,
+      "median": 168.073,
+      "p95": 1014.474,
+      "std": 196.517
+    },
+    "postprocess_ms": {
+      "mean": 0.015,
+      "median": 0.014,
+      "p95": 0.02,
+      "std": 0.003
+    },
+    "total_ms": {
+      "mean": 232.152,
+      "median": 171.682,
+      "p95": 1018.618,
+      "std": 196.56
+    },
+    "fps": 4.3,
+    "detections_per_frame_mean": 0,
+    "failures": 0,
+    "cpu_percent": 218.3,
+    "rss_before_mb": 56.2,
+    "rss_after_mb": 399.3
+  }
+}

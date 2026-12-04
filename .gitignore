@@ -1,0 +1,49 @@
+# Environments & Secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Rust
+rust/**/target/
+
+# Logs & Coverage
+*.log
+.coverage
+htmlcov/
+
+# Datasets, Videos & Model Weights
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+datasets/annotations/*
+!datasets/annotations/.gitkeep
+models/pretrained/*
+!models/pretrained/.gitkeep
+models/checkpoints/*
+!models/checkpoints/.gitkeep
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# IDE & OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,37 @@
+suite_name: ball_detection_controlled_v1
+dataset_version: "1.0.0"
+selection_split: VAL
+final_eval_split: TEST
+
+experiments:
+  - name: baseline_yolo11n_640_full
+    category: resolution
+    architecture: yolo11n
+    weights_path: yolo11n.pt
+    resolution: 640
+    inference_strategy: full_frame
+    training_strategy: pretrained
+    conf_threshold: 0.20
+    nms_iou_threshold: 0.50
+
+  - name: yolo11n_1280_full
+    category: resolution
+    architecture: yolo11n
+    weights_path: yolo11n.pt
+    resolution: 1280
+    inference_strategy: full_frame
+    training_strategy: pretrained
+    conf_threshold: 0.20
+    nms_iou_threshold: 0.50
+
+  - name: yolo11n_640_overlap_tile
+    category: inference_strategy
+    architecture: yolo11n
+    weights_path: yolo11n.pt
+    resolution: 640
+    inference_strategy: overlapping_tiling
+    tile_size: 640
+    tile_overlap: 0.20
+    training_strategy: pretrained
+    conf_threshold: 0.20
+    nms_iou_threshold: 0.50

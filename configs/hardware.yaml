@@ -1,0 +1,6 @@
+hardware:
+  device: cpu
+  workers: 4
+  precision: float32
+  max_memory_usage_percent: 80
+  batch_size: 4

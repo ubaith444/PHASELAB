@@ -1,0 +1,2 @@
+model_name,imgsz,num_warm_frames,model_load_ms,first_frame_total_ms,preprocess_ms_mean,inference_ms_mean,postprocess_ms_mean,total_ms_mean,total_ms_p95,fps,cpu_percent,rss_after_mb
+yolo11n,640,20,2942.21,3379.05,3.7,228.277,0.015,232.152,1018.618,4.3,218.3,399.3

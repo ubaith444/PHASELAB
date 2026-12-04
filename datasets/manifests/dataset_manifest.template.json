@@ -1,0 +1,14 @@
+{
+  "dataset_id": "football_eval_v1",
+  "annotation_version": "1.0.0",
+  "license": "VERIFY_LEGAL_USAGE_BEFORE_INGESTION",
+  "matches": [
+    {
+      "match_id": "match_001",
+      "split": "val",
+      "source_video_path": "datasets/raw/match_001.mp4",
+      "source_video_sha256": "<64-char-sha256>",
+      "frame_count": 0
+    }
+  ]
+}

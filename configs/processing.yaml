@@ -1,0 +1,9 @@
+video:
+  target_fps: 25
+  frame_width: 1280
+  frame_height: 720
+  batch_size: 4
+
+processing:
+  frame_skip: 1
+  enable_parallel_processing: false

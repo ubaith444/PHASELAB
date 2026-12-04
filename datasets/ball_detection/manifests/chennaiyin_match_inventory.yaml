@@ -1,0 +1,30 @@
+club: Chennaiyin FC
+competition: Indian Super League
+seasons_covered:
+  - "2014-15"
+  - "2015-16"
+  - "2016-17"
+  - "2017-18"
+  - "2018-19"
+  - "2019-20"
+  - "2020-21"
+  - "2021-22"
+  - "2022-23"
+  - "2023-24"
+  - "2024-25"
+  - "2025-26"
+  - "2026-27"
+
+official_archives:
+  - name: Indian Super League Official Archive
+    url: https://www.indiansuperleague.com/
+    copyright_owner: Football Sports Development Limited (FSDL)
+    default_permission_status: pending_authorization
+    ml_training_permitted: false
+  - name: Chennaiyin FC Official Media
+    url: https://chennaiyinfc.com/
+    copyright_owner: Chennaiyin FC
+    default_permission_status: pending_authorization
+    ml_training_permitted: false
+
+ingested_matches: []

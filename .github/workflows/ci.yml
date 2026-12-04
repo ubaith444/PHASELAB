@@ -1,0 +1,26 @@
+name: PHASELAB CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-and-python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Rust unit tests
+        run: cargo test --manifest-path rust/phaselab_core/Cargo.toml
+      - name: Install Python dependencies and build Rust extension
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ./python maturin pytest fastapi httpx pyarrow sqlalchemy alembic opencv-python-headless torch torchvision
+          maturin develop --release --manifest-path rust/phaselab_core/Cargo.toml
+      - name: Run Python test suite
+        run: pytest python/tests/ -v

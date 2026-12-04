@@ -1,0 +1,5 @@
+# Match-level split definitions (never place frames from the same match in multiple splits)
+train: []
+val:
+  - match_001
+test: []

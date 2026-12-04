@@ -1,0 +1,7 @@
+policy_version: "1.3.7"
+detected_threshold: 0.35
+uncertain_threshold: 0.15
+nms_iou_threshold: 0.50
+ambiguous_margin: 0.05
+min_box_size_px: 2.0
+max_box_size_px: 300.0

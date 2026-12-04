@@ -1,0 +1,7 @@
+{
+  "n_boxes_per_frame": 25,
+  "iterations": 1000,
+  "bbox_validation_numpy_ms_per_frame": 0.01822,
+  "coord_restore_numpy_ms_per_frame": 0.02388,
+  "pairwise_iou_numpy_ms_per_frame": 0.03577
+}

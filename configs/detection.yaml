@@ -1,0 +1,11 @@
+model_name: yolo11n
+weights_path: models/pretrained/yolo11n.pt
+expected_weight_sha256: null
+device: cpu
+imgsz: 640
+conf_threshold: 0.25
+iou_threshold: 0.45
+batch_size: 1
+max_detections: 100
+target_classes:
+  - 0

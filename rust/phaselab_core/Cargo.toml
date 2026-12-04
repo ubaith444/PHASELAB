@@ -1,0 +1,15 @@
+[package]
+name = "phaselab_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "phaselab_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = [] }
+numpy = "0.22"
+
+[features]
+extension-module = ["pyo3/extension-module"]

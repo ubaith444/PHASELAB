@@ -1,0 +1,32 @@
+# PHASELAB Phase 1.3.1: Football Ball Detection Dataset Configuration
+dataset_id: phaselab_football_ball_v1
+dataset_version: "1.0.0"
+
+classes:
+  0: football
+
+paths:
+  root: datasets/ball_detection
+  raw_videos: datasets/ball_detection/raw
+  frames: datasets/ball_detection/frames
+  annotations: datasets/ball_detection/annotations
+  labels: datasets/ball_detection/labels
+  metadata: datasets/ball_detection/metadata
+  splits: datasets/ball_detection/splits
+  reports: datasets/ball_detection/reports
+
+frame_extraction:
+  temporal_interval_sec: 2.0
+  event_window_sec: 0.5
+  image_ext: jpg
+
+splitting:
+  strategy: match_separated
+  train: 0.70
+  val: 0.15
+  test: 0.15
+  prevent_leakage: true
+
+qa:
+  require_file_correspondence: true
+  review_iou_threshold: 0.50

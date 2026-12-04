@@ -1,0 +1,8 @@
+model_name: yolo11n
+model_version: "11.0.0"
+configuration_id: ball_inference_1_3_4
+weights_path: yolo11n.pt
+input_size: 640
+confidence_threshold: 0.35
+uncertain_threshold: 0.15
+device: cpu

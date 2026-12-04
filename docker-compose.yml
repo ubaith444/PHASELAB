@@ -1,0 +1,81 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: phaselab-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-phaselab}
+      POSTGRES_USER: ${POSTGRES_USER:-phaselab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-phaselab}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: phaselab-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: phaselab-worker
+    restart: unless-stopped
+    environment:
+      PHASELAB_REDIS_URL: redis://redis:6379/0
+      PHASELAB_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-phaselab}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/${POSTGRES_DB:-phaselab}
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: phaselab-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      PHASELAB_ENV: ${PHASELAB_ENV:-development}
+      PHASELAB_JWT_SECRET: ${PHASELAB_JWT_SECRET:-phaselab-local-dev-secret-32chars-min}
+      PHASELAB_REDIS_URL: redis://redis:6379/0
+      PHASELAB_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-phaselab}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/${POSTGRES_DB:-phaselab}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    container_name: phaselab-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  redis_data:
